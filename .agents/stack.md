@@ -14,7 +14,7 @@ Python >= 3.13 with uv: always `uv run`, never `pip install` or activate the ven
 | Task | Command |
 |---|---|
 | Install / add | `uv sync` / `uv add <pkg>` (dev: `--dev`) |
-| Lint, format | `uv run ruff check --fix`, `uv run ruff format` |
+| Lint, format | `uv run ruff check --fix`, `uv run ruff format` (also the `python` code blocks in `*.md`: design records' sketches too) |
 | Types (strict) | `uv run mypy` |
 | Tests (80% floor) / integration | `uv run pytest` / `RUN_INTEGRATION=1 uv run pytest -m integration --no-cov` |
 | Wiki sections | `uv run scripts/gen-wiki.py` |
@@ -30,7 +30,7 @@ Python >= 3.13 with uv: always `uv run`, never `pip install` or activate the ven
 | `tests/unit/`, `tests/integration/` | pytest; integration is marked and opt-in |
 | `docs/wiki/`, `docs/design/` | The wiki (`.standard.toml`, T); design records |
 | `docs/ai/` | Prompts, review checklist (T) |
-| `contrib/` | `system-packages.txt` (apt `build:`/`runtime:`) |
+| `contrib/` | `system-packages.txt` (apt `build:`/`runtime:`; pacman `pacman-build:`/`pacman-runtime:`) |
 | `Dockerfile` | Image (T skeleton) |
 | `CHANGELOG.md`, `pyproject.toml` version, `.release-please-manifest.json` | release-please only |
 
