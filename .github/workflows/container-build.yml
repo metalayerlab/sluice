@@ -9,6 +9,9 @@
 # The stack's release workflow never names this one: this follows it by its name, `Release`
 # (workflow_run fires even when release-please used GITHUB_TOKEN), and builds the v* tag it
 # made at that commit, if any (template-container decision 0001).
+#
+# Both jobs stop after CI_TIMEOUT_MINUTES (a repository variable, whole minutes; 15 when unset), release
+# builds included: raise it for a slow image rather than editing this file (template-base decision 0009).
 name: Docker image
 
 on:
@@ -43,6 +46,7 @@ jobs:
   # Which tag to build: a manual run's input, or the release the `Release` run just tagged.
   resolve:
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
       latest: ${{ steps.tag.outputs.latest }}
@@ -79,6 +83,7 @@ jobs:
     needs: resolve
     if: needs.resolve.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     permissions:
       contents: read
       packages: write

@@ -23,6 +23,9 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    # Scheduled, never on a pull request: a fixed limit (template-base decision 0009). Usually
+    # a minute or less; 15 leaves room for a long backlog and GitHub's rate limits.
+    timeout-minutes: 15
     steps:
       - uses: snok/container-retention-policy@d3bdcf5ce9b05f685154e4a16c39233b245e3d53 # v3.1.0
         with:
